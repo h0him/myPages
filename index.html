@@ -1,162 +1,432 @@
 <!DOCTYPE html>
-<html lang="en">  
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nicholas Fong's Online CV</title>
-  <style>
-    body {
-      font-family: "Tahoma Light", sans-serif;
-    }
-    h1 {
-      font-family: "Tahoma Light", sans-serif;
+  <title>Nicholas Fong | Mechanical Engineering Student</title>
+  <meta name="description" content="Online CV of Nicholas Fong, Mechanical Engineering Co-op student at the University of Alberta.">
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink: #1c2430;
+      --muted: #5b6676;
+      --line: #e3e7ec;
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --accent: #1f4e79;
+      --accent-soft: #e8eff6;
+      --sidebar: #16324f;
+      --sidebar-text: #dbe5ef;
     }
-    p {
-      font-family: "Tahoma Light", sans-serif;
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", "Segoe UI", Tahoma, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    .page {
+      max-width: 1040px;
+      margin: 40px auto;
+      background: var(--card);
+      box-shadow: 0 10px 40px rgba(22, 50, 79, 0.10);
+      border-radius: 10px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+    }
+
+    /* ---------- Sidebar ---------- */
+    .sidebar {
+      background: var(--sidebar);
+      color: var(--sidebar-text);
+      padding: 40px 30px;
+    }
+
+    .photo {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 24px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 4px solid rgba(255,255,255,0.15);
+      background: #2a4a6b;
+      position: relative;
+    }
+    .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo .fallback {
+      display: none;
+      position: absolute; inset: 0;
+      align-items: center; justify-content: center;
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: 48px; font-weight: 700; color: #fff;
+    }
+    .photo.missing img { display: none; }
+    .photo.missing .fallback { display: flex; }
+
+    .sidebar h2 {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #fff;
+      margin: 32px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.18);
+    }
+
+    .contact { list-style: none; padding: 0; margin: 0; font-size: 14px; }
+    .contact li { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+    .contact svg { width: 16px; height: 16px; flex-shrink: 0; opacity: 0.75; }
+    .contact a { text-decoration: none; }
+    .contact a:hover { text-decoration: underline; }
+
+    .skill-group { margin-bottom: 16px; }
+    .skill-group h3 {
+      font-size: 13px; font-weight: 600; color: #fff;
+      margin: 0 0 8px;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.10);
+      color: var(--sidebar-text);
+    }
+
+    .plain { list-style: none; padding: 0; margin: 0; font-size: 14px; }
+    .plain li { margin-bottom: 8px; }
+    .plain .sub { display: block; font-size: 12.5px; opacity: 0.7; }
+
+    /* ---------- Main ---------- */
+    .main { padding: 44px 48px; }
+
+    header.top { margin-bottom: 8px; }
+    header.top h1 {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: 42px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+      margin: 0;
+      color: var(--sidebar);
+    }
+    header.top .title {
+      margin: 6px 0 0;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .availability {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 8px 14px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    section { margin-top: 36px; }
+    section > h2 {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--sidebar);
+      margin: 0 0 16px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    section > h2::after {
+      content: ""; flex: 1; height: 1px; background: var(--line);
+    }
+
+    p { margin: 0 0 12px; }
+
+    .entry { margin-bottom: 26px; }
+    .entry:last-child { margin-bottom: 0; }
+    .entry-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      gap: 16px; flex-wrap: wrap;
+    }
+    .entry-head h3 { font-size: 16.5px; font-weight: 600; margin: 0; }
+    .date {
+      font-size: 13px; color: var(--muted); white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .org { font-size: 14px; color: var(--accent); font-weight: 500; margin: 2px 0 8px; }
+
+    .entry ul { margin: 0; padding-left: 18px; }
+    .entry li { margin-bottom: 5px; }
+    .entry li::marker { color: var(--accent); }
+
+    .fill { background: #fff3a3; padding: 0 4px; border-radius: 3px; }
+    @media print { .fill { background: none; } }
+
+    .meta-list { list-style: none; padding: 0 !important; display: flex; gap: 24px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
+    .meta-list li { margin: 0; }
+    .meta-list strong { color: var(--ink); font-weight: 600; }
+
+    .badge {
+      display: inline-block; font-size: 12px; font-weight: 600;
+      padding: 2px 9px; border-radius: 4px;
+      background: #fff4dc; color: #8a5a00; margin-left: 4px;
+    }
+
+    /* Project with image */
+    .project { display: grid; grid-template-columns: 1fr 180px; gap: 22px; align-items: start; }
+    .shot {
+      width: 180px; aspect-ratio: 4 / 3;
+      border-radius: 8px; overflow: hidden;
+      background: var(--bg); position: relative;
+      border: 1px solid var(--line);
+    }
+    .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .shot .fallback {
+      display: none; position: absolute; inset: 0;
+      align-items: center; justify-content: center; text-align: center;
+      padding: 12px; font-size: 12px; color: var(--muted);
+      border: 2px dashed #c6ced8; border-radius: 8px;
+    }
+    .shot.missing img { display: none; }
+    .shot.missing .fallback { display: flex; }
+
+    footer {
+      grid-column: 1 / -1;
+      text-align: center; font-size: 12.5px; color: var(--muted);
+      padding: 18px; border-top: 1px solid var(--line);
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 820px) {
+      .page { grid-template-columns: 1fr; margin: 0; border-radius: 0; }
+      .main { padding: 32px 24px; order: -1; }
+      .sidebar { padding: 32px 24px; }
+      header.top h1 { font-size: 34px; }
+      .project { grid-template-columns: 1fr; }
+      .shot { width: 100%; max-width: 360px; }
+    }
+
+    /* ---------- Print ---------- */
+    @media print {
+      body { background: #fff; font-size: 12px; }
+      .page { box-shadow: none; margin: 0; max-width: none; }
+      .sidebar { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .shot { display: none; }
+      .project { grid-template-columns: 1fr; }
+      footer { display: none; }
     }
   </style>
-  <link rel="stylesheet" type="text/css" href="styles.css">
 </head>
 <body>
- 
-  <div class="hdr">
-    <header>
-      <h1 style="color: white;">Nicholas Fong</h1>
-      <p><a href="mailto:hohim@ualberta.ca" style="color: white;">hohim@ualberta.ca</a> | +1 (780) XXX-XXXX | Edmonton, AB</p>
-      <img src="pfp.jpg" alt="Profile Picture" class="top-right-photo">
+
+<div class="page">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+
+    <!-- Profile photo: save a headshot as pfp.jpg next to this file -->
+    <div class="photo">
+      <img src="pfp.jpg" alt="Nicholas Fong" onerror="this.parentElement.classList.add('missing')">
+      <div class="fallback">NF</div>
+    </div>
+
+    <h2>Contact</h2>
+    <ul class="contact">
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        <a href="mailto:hohim@ualberta.ca">hohim@ualberta.ca</a>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+        +1 (780) XXX-XXXX
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        Edmonton, AB
+      </li>
+    </ul>
+
+    <h2>Technical Skills</h2>
+    <div class="skill-group">
+      <h3>Design &amp; CAD</h3>
+      <div class="tags">
+        <span class="tag">SolidWorks (CSWA)</span>
+        <span class="tag">Fusion 360</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Construction</h3>
+      <div class="tags">
+        <span class="tag">Bluebeam Revu</span>
+        <span class="tag">Material takeoffs</span>
+        <span class="tag">Cost estimating</span>
+        <span class="tag">Drawing revision checks</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Programming</h3>
+      <div class="tags"><span class="tag">Python</span></div>
+    </div>
+    <div class="skill-group">
+      <h3>Software</h3>
+      <div class="tags">
+        <span class="tag">Word</span>
+        <span class="tag">Excel</span>
+        <span class="tag">PowerPoint</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Equipment</h3>
+      <div class="tags">
+        <span class="tag">Hand &amp; power tools</span>
+        <span class="tag">3D printing / additive</span>
+        <span class="tag">Subtractive machining</span>
+        <span class="tag">High-powered cutting</span>
+        <span class="tag">Landscaping equipment</span>
+      </div>
+    </div>
+
+    <h2>Languages</h2>
+    <ul class="plain">
+      <li>English <span class="sub">Fluent</span></li>
+      <li>Mandarin <span class="sub">Fluent</span></li>
+      <li>Cantonese <span class="sub">Fluent</span></li>
+      <li>Japanese <span class="sub">Basic</span></li>
+      <li>German <span class="sub">Basic</span></li>
+    </ul>
+
+    <h2>Additional</h2>
+    <ul class="plain">
+      <li>Class 5 GDL <span class="sub">Since Dec 2023</span></li>
+      <li>Willing to relocate <span class="sub">Open to travel</span></li>
+    </ul>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <main class="main">
+
+    <header class="top">
+      <h1>Nicholas Fong</h1>
+      <p class="title">Mechanical Engineering Co-op Student · University of Alberta</p>
+      <div class="availability">
+        Available from <strong>Sep 2027</strong> for a <strong>4 or 8 month</strong> co-op term
+      </div>
     </header>
-  </div> 
-  
-  <div class="SM"> 
-  <section>
-      <h3>Summary</h3>
-      <hr style="border: 0.5px solid white; 
-    margin: 4px auto;">
-    
-      <p style="line-height: 1.2">Dedicated mechanical engineering student at the esteemed University of Alberta, with a passion for
-        innovation and problem-solving. Possessing a solid foundation in fundamental engineering principles
-        and eager to apply classroom learning to real-world challenges. </p>
-  </section>
-  </div>
-  <div class="AI">
-  <section>
-    <h3>Academic Information</h3>
-    <hr>
 
-  
-    <h4><strong>Mechanical Engineering, BSc Co-op</strong></h4>
-    <ul style="list-style: none">
-      <li>Completed Academic Terms: 3 of 8</li>
-      <li>Completed Co-op Work Terms: 0 of 5</li>
-      <li>Availability: Starting <strong>Sep 2025</strong> for <strong>4 or 8 months</strong></li>
-    </ul>
-  </section>
-  </div>
-  <div class="TS"> 
-  <section>
-    <h3>Technical Skills</h3>
-    <hr style="border: 0.5px solid white; 
-    margin: 4px auto;">
-    <ul style="list-style: none">
-      <li><strong>Microsoft Office:</strong>
-        <ul>
-          <li>Word</li>
-          <li>Excel</li>
-          <li>PowerPoint</li>
-        </ul>
-      </li>
-      <li><strong>Design:</strong>
-        <ul>
-          <li>SolidWorks (CSWA certified)</li>
-          <li>Fusion 360</li>
-        </ul>
-      </li>
-      <li><strong>Code:</strong>
-        <ul>
-          <li>Python</li>
-        </ul>
-      </li>
-      <li><strong>Equipment:</strong>
-        <ul>
-          <li>Hand and power tools</li>
-          <li>Landscaping equipment</li>
-          <li>Additive and subtractive manufacturing equipment</li>
-          <li>High-powered cutting equipment</li>
-        </ul>
-      </li>
-    </ul>
-  </section>
-  </div>
-  <div class="WE24">
-  <section>
-    <h3>Work Experience</h3><hr style="border: 0.5px solid white; 
-    margin: 4px auto;">
-    <h4>JMC Summer Intern</h4>
-    <h4s>Jun - Aug 2024</h4s></strong><br>
-    <h4s><strong>Edmonton Chinese Alliance Church, Edmonton, AB</strong></h4s>
-    <ul style="list-style: none">
-      <li>Coordinated documentation, including printing, filing, <br>distributing, and organizing paper documents.</li>
-      <li>&nbsp;</li>
-      <li>Planned, oversaw, and taught Sunday School to toddlers <br> from pre-school to grade 6 for 2 months, with average <br>attendance of around 60 people every Sunday.</li>
-      <li>&nbsp;</li>
-      <li>Fully organized a carnival for children with 19 different<br> booths and games, including planning carnival content,<br> map layout, organization and acquisition of materials, <br>and delegation of tasks to volunteers.</li>
-      <li>&nbsp;</li>
-      <li>Provided administrative and audio-visual support<br>for two 5-day youth events.</li>
-      <li>&nbsp;</li>
-    </ul>
-  </section>
-  </div>
-  <div class="AP">
     <section>
-    <h3>Academic Projects</h3><hr>
-    <h4>"Mining Monorail" Design Challenge</h4>
-    <div class="content">
-    <strong>Sep - Dec 2024    <h4s>&nbsp;</h4s>Mechanical Design I (MEC E 260)</strong></p>
-    </div>
-    <ul>
-      <li>Collaborated with 5 team members to create a small-scale electrically driven monorail vehicle with several mechanical systems.</li>
-      <li>Designed and generated drawings for the lifting door system of the vehicle using SolidWorks; manufactured and assembled designed parts for the system.</li>
-      <li>Co-authored several formal documents, including a team contract, a letter of acceptance, a progress report, and a comprehensive final report detailing the design, manufacturing, and testing phases of the project.</li>
-      <li>Placed <strong>3rd out of 25 teams</strong>.</li>
-    </ul>
+      <h2>Summary</h2>
+      <p>Dedicated mechanical engineering student at the University of Alberta with a passion for innovation and problem-solving. Possessing a solid foundation in fundamental engineering principles and eager to apply classroom learning to real-world challenges.</p>
+    </section>
 
-    <h4>Pendulum Design Team Project</h3>
-    
-    <div class="content">
-    <strong>Jan – Apr 2024 Introduction to Engineering Design, Communication and Profession (ENGG 160)</strong></p>
-    </div>
-    <ul>
-      <li>Collaborated with 4 team members to develop a prototype design for an educational pendulum to demonstrate physical principles to students aged 6-12.</li>
-      <li>Designed and manufactured the main housing using Fusion 360 and 3D printing technology; manufactured the axle and swinging arm for the pendulum.</li>
-      <li>Co-created a video presentation for the project.</li>
-    </ul>
+    <section>
+      <h2>Education</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <h3>BSc Mechanical Engineering, Co-op</h3>
+        </div>
+        <p class="org">University of Alberta, Edmonton, AB</p>
+        <ul class="meta-list">
+          <li>Academic terms completed: <strong>6 of 8</strong></li>
+          <li>Co-op work terms completed: <strong>2 of 5</strong></li>
+        </ul>
+      </div>
+    </section>
 
-  </section>
+    <section>
+      <h2>Work Experience</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <h3>Project Coordinator</h3>
+          <span class="date">Sep 2025 – Apr 2026</span>
+        </div>
+        <p class="org">Pagnotta Inc., Edmonton, AB · 8-month co-op</p>
+        <ul>
+          <li>Supported Project Managers on a casino expansion with a 20-storey tower, a Topgolf venue, and a stair and band beam project.</li>
+          <li>Performed material takeoffs and cost estimates using Bluebeam Revu and Excel.</li>
+          <li>Checked drawing revisions in Bluebeam Revu for changes in scope and quantities.</li>
+          <li>Prepared and tracked a high volume of RFIs, NCRs, and submittals.</li>
+          <li>Took part in QC, site, and safety inspections to verify work quality and worker safety.</li>
+          <li>Tracked equipment rental counts and coordinated rental returns.</li>
+          <li>Liaised between the general contractor, site teams, and project managers.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="entry-head">
+          <h3>JMC Summer Intern</h3>
+          <span class="date">Jun – Aug 2024</span>
+        </div>
+        <p class="org">Edmonton Chinese Alliance Church, Edmonton, AB</p>
+        <ul>
+          <li>Fully organized a children's carnival with 19 booths and games, covering content planning, map layout, material sourcing, and delegation of tasks to volunteers.</li>
+          <li>Planned, oversaw, and taught Sunday School for children from preschool to grade 6 over 2 months, with average weekly attendance of around 60.</li>
+          <li>Provided administrative and audio-visual support for two 5-day youth events.</li>
+          <li>Coordinated documentation, including printing, filing, distributing, and organizing paper records.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Academic Projects</h2>
+
+      <div class="entry project">
+        <div>
+          <div class="entry-head">
+            <h3>"Mining Monorail" Design Challenge <span class="badge">3rd of 25 teams</span></h3>
+            <span class="date">Sep – Dec 2024</span>
+          </div>
+          <p class="org">Mechanical Design I (MEC E 260)</p>
+          <ul>
+            <li>Collaborated with 5 team members to build a small-scale, electrically driven monorail vehicle with several mechanical systems.</li>
+            <li>Designed and drafted the vehicle's lifting door system in SolidWorks; manufactured and assembled its parts.</li>
+            <li>Co-authored a team contract, letter of acceptance, progress report, and a comprehensive final report covering design, manufacturing, and testing.</li>
+          </ul>
+        </div>
+        <!-- Save a photo or CAD render of the monorail as monorail.jpg -->
+        <div class="shot">
+          <img src="monorail.jpg" alt="Mining monorail vehicle" onerror="this.parentElement.classList.add('missing')">
+          <div class="fallback">Photo placeholder:<br>monorail vehicle or CAD render</div>
+        </div>
+      </div>
+
+      <div class="entry project">
+        <div>
+          <div class="entry-head">
+            <h3>Educational Pendulum Design</h3>
+            <span class="date">Jan – Apr 2024</span>
+          </div>
+          <p class="org">Intro to Engineering Design, Communication &amp; Profession (ENGG 160)</p>
+          <ul>
+            <li>Collaborated with 4 team members to prototype an educational pendulum demonstrating physics principles to students aged 6–12.</li>
+            <li>Designed and 3D-printed the main housing in Fusion 360; manufactured the axle and swinging arm.</li>
+            <li>Co-created the project's video presentation.</li>
+          </ul>
+        </div>
+        <!-- Save a photo of the pendulum prototype as pendulum.jpg -->
+        <div class="shot">
+          <img src="pendulum.jpg" alt="Pendulum prototype" onerror="this.parentElement.classList.add('missing')">
+          <div class="fallback">Photo placeholder:<br>pendulum prototype</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>© Nicholas Fong · Last updated December 2026</footer>
 </div>
 
-<div class="CI">
-  <section>
-    <h3>Community Involvement</h3><hr style="border: 0.5px solid white; 
-    margin: 4px auto;">
-    <ul style="list-style: none">
-      <li><strong>Violinist</strong>, Edmonton Youth Orchestra (2022-Present)</li>
-      <li><strong>Peer Tutor</strong>, Lillian Osborne High School (2023)</li>
-    </ul>
-  </section>
-</div>
-<div class="extra">
-  <section>
-    <h3>Additional Information</h3><hr style="border: 0.5px solid white; 
-    margin: 4px auto;">
-    <ul>
-      <li><strong>Class 5 GDL</strong> – since Dec 2023</li>
-      <li><strong>Languages</strong> – English (Fluent), Mandarin (Fluent), Cantonese (Fluent), Japanese (Basic), German (Basic)</li>
-      <li><strong>Travel</strong> – willing to relocate and visit more countries</li>
-    </ul>
-  </section>
-</div>
-
-  <footer></footer>
 </body>
 </html>
